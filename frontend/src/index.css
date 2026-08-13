@@ -1,0 +1,137 @@
+/*
+ * Global styles entry for the app.
+ * Includes Tailwind.
+ */
+@import "tailwindcss";
+
+:root {
+	--font-sans: "Space Grotesk", "Sora", "Neue Montreal", "Inter", "Segoe UI", sans-serif;
+	--bg: #f7f6f3;
+	--bg-elevated: #ffffff;
+	--surface: #ffffff;
+	--surface-strong: #f6f1ec;
+	--text: #1f1a17;
+	--text-muted: #6e625a;
+	--primary: #ff5a1f;
+	--primary-soft: rgba(255, 90, 31, 0.16);
+	--accent: #ffb020;
+	--glass: rgba(255, 255, 255, 0.55);
+	--glass-border: rgba(148, 163, 184, 0.35);
+	--ring: rgba(15, 23, 42, 0.08);
+	--shadow: 0 18px 50px rgba(15, 23, 42, 0.12);
+	--radius: 20px;
+}
+
+:root.theme-dark {
+	--bg: #120b08;
+	--bg-elevated: #1a120f;
+	--surface: #1f1512;
+	--surface-strong: #2a1d18;
+	--text: #f5ede7;
+	--text-muted: #c2b2a6;
+	--primary: #ff7a45;
+	--primary-soft: rgba(255, 122, 69, 0.18);
+	--accent: #ffc046;
+	--glass: rgba(24, 14, 10, 0.74);
+	--glass-border: rgba(255, 172, 120, 0.12);
+	--ring: rgba(255, 214, 170, 0.12);
+	--shadow: 0 26px 70px rgba(10, 6, 4, 0.6);
+}
+
+@layer base {
+	:root,
+	:root.theme-dark {
+		color-scheme: light;
+	}
+
+	:root.theme-dark {
+		color-scheme: dark;
+	}
+
+	body {
+		font-family: var(--font-sans);
+		background: var(--bg);
+		color: var(--text);
+		min-height: 100vh;
+		transition: background 0.3s ease, color 0.3s ease;
+	}
+}
+
+@layer components {
+	.glass-panel {
+		background: var(--glass);
+		border: 1px solid var(--glass-border);
+		box-shadow: var(--shadow);
+		backdrop-filter: blur(18px);
+	}
+
+	.surface-card {
+		background: var(--surface);
+		border: 1px solid var(--ring);
+		border-radius: var(--radius);
+	}
+
+	.text-muted {
+		color: var(--text-muted);
+	}
+
+	.admin-progress {
+		width: 100%;
+		height: 0.5rem;
+		border-radius: 9999px;
+		overflow: hidden;
+		appearance: none;
+		background: var(--ring);
+	}
+
+	.admin-progress::-webkit-progress-bar {
+		background: var(--ring);
+		border-radius: 9999px;
+	}
+
+	.admin-progress::-webkit-progress-value {
+		background: var(--primary);
+		border-radius: 9999px;
+	}
+
+	.admin-progress::-moz-progress-bar {
+		background: var(--primary);
+		border-radius: 9999px;
+	}
+}
+
+@layer utilities {
+	.animate-shimmer {
+		background: linear-gradient(110deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.12));
+		background-size: 200% 100%;
+		animation: shimmer 1.6s ease-in-out infinite;
+	}
+
+	.admin-ticker {
+		display: inline-flex;
+		width: max-content;
+		animation: admin-ticker 18s linear infinite;
+	}
+
+	.admin-ticker:hover {
+		animation-play-state: paused;
+	}
+
+	@keyframes shimmer {
+		0% {
+			background-position: 200% 0;
+		}
+		100% {
+			background-position: -200% 0;
+		}
+	}
+
+	@keyframes admin-ticker {
+		0% {
+			transform: translateX(0);
+		}
+		100% {
+			transform: translateX(-50%);
+		}
+	}
+}
