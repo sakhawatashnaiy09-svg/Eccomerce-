@@ -4,6 +4,7 @@
  */
 import { memo, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Footprints, Laptop, Shirt, ShoppingBag } from 'lucide-react'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
 import ProductCard from '../components/ProductCard.jsx'
@@ -166,12 +167,36 @@ function getFeatured(allProducts) {
 function buildCategoryCards(allProducts) {
 	const map = new Map()
 	for (const p of allProducts) {
-		map.set(p.category, (map.get(p.category) ?? 0) + 1)
+		const name = String(p.category || '').trim()
+		if (name) map.set(name, (map.get(name) ?? 0) + 1)
 	}
-	return Array.from(map.entries())
+	const preferredOrder = ['Electronics', 'Clothing', 'Shoes']
+	const preferred = preferredOrder
+		.filter((name) => map.has(name))
+		.map((name) => ({ name, count: map.get(name) }))
+	const otherCategories = Array.from(map.entries())
+		.filter(([name]) => !preferredOrder.includes(name))
 		.sort((a, b) => b[1] - a[1])
-		.slice(0, 4)
 		.map(([name, count]) => ({ name, count }))
+	return [...preferred, ...otherCategories].slice(0, 4)
+}
+
+const categoryVisuals = {
+	Electronics: {
+		icon: Laptop,
+		description: 'Phones, audio & everyday tech',
+		tone: 'bg-sky-50 text-sky-700 ring-sky-100',
+	},
+	Clothing: {
+		icon: Shirt,
+		description: 'Tees, shirts & denim',
+		tone: 'bg-orange-50 text-orange-700 ring-orange-100',
+	},
+	Shoes: {
+		icon: Footprints,
+		description: 'Sneakers for every day',
+		tone: 'bg-violet-50 text-violet-700 ring-violet-100',
+	},
 }
 
 function isDealActive(product) {
@@ -191,19 +216,19 @@ function isDealActive(product) {
 
 const promoSlides = [
 	{
-		tag: 'Super deals',
-		heading: 'Mega picks built for fast checkout',
-		subtitle: 'Daily price drops, verified sellers, and clean specs on the products people want now.',
-		cta1: { label: 'Shop flash deals', to: '#deals' },
-		cta2: { label: 'Browse categories', to: '#categories' },
+		tag: 'Everyday finds, all in one place',
+		heading: 'Fresh tech. Better fits. Your next favourite.',
+		subtitle: 'Shop the latest electronics, easy-to-wear clothing, and everyday shoes — all from one simple store.',
+		cta1: { label: 'Shop electronics', to: '/products?category=Electronics' },
+		cta2: { label: 'Explore clothing', to: '/products?category=Clothing' },
 		image: null,
 	},
 	{
-		tag: 'Trending now',
-		heading: 'Top-rated gadgets, ready to ship',
-		subtitle: 'Built for speed and confidence: curated products with clean pricing and fast delivery.',
+		tag: 'New season, new favourites',
+		heading: 'The little upgrades that make your day.',
+		subtitle: 'From reliable everyday tech to shirts, denim, and sneakers, find something that feels just right.',
 		cta1: { label: 'See new arrivals', to: '#latest' },
-		cta2: { label: 'View all products', to: '/products' },
+		cta2: { label: 'Shop shoes', to: '/products?category=Shoes' },
 		image: null,
 	},
 ]
@@ -278,8 +303,8 @@ export default function Home() {
 					<div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
 						<div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
 							<div>
-								<h2 className="text-2xl font-semibold tracking-tight text-slate-900">Featured categories</h2>
-								<p className="mt-2 text-sm text-slate-600">Jump into what shoppers browse most.</p>
+								<h2 className="text-2xl font-semibold tracking-tight text-slate-900">Shop by category</h2>
+								<p className="mt-2 text-sm text-slate-600">Good tech, everyday clothes, and shoes for wherever you’re headed.</p>
 							</div>
 							<Link to="/products" className="text-sm font-semibold text-indigo-600 transition-colors hover:text-indigo-500">
 								Browse all
@@ -287,38 +312,38 @@ export default function Home() {
 						</div>
 
 						<div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-							{categories.map((c, index) => (
-								<Link
-									key={c.name}
-									to={`/products?category=${encodeURIComponent(c.name)}`}
-									className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
-								>
-									<div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-white to-slate-100 opacity-0 transition-opacity group-hover:opacity-100" />
-									<div className="relative flex items-start justify-between gap-4">
-										<div className="min-w-0">
-											<p className="truncate text-base font-semibold text-slate-900" title={c.name}>
-												{c.name}
-											</p>
-											<p className="mt-1 text-sm text-slate-600">{c.count} items</p>
+							{categories.map((c) => {
+								const visual = categoryVisuals[c.name] || {
+									icon: ShoppingBag,
+									description: 'Find something for your day',
+									tone: 'bg-slate-100 text-slate-700 ring-slate-200',
+								}
+								const CategoryIcon = visual.icon
+								return (
+									<Link
+										key={c.name}
+										to={`/products?category=${encodeURIComponent(c.name)}`}
+										className="group relative overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 transition-all hover:-translate-y-1 hover:border-slate-300 hover:shadow-xl"
+									>
+										<div className="absolute -right-8 -top-10 h-32 w-32 rounded-full bg-slate-50 transition-transform duration-300 group-hover:scale-125" />
+										<div className="relative flex items-start justify-between gap-4">
+											<div className="min-w-0">
+												<p className="truncate text-base font-semibold text-slate-900" title={c.name}>
+													{c.name}
+												</p>
+												<p className="mt-1 text-sm text-slate-600">{visual.description}</p>
+											</div>
+											<span className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ring-1 transition-transform group-hover:rotate-3 ${visual.tone}`}>
+												<CategoryIcon className="h-5 w-5" aria-hidden="true" />
+											</span>
 										</div>
-										<span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white ring-1 ring-slate-200 transition-colors group-hover:bg-slate-50">
-											<svg viewBox="0 0 24 24" fill="none" className="h-5 w-5 text-slate-700" aria-hidden="true">
-												<path
-													d="M6 7h15l-1.5 8.5a2 2 0 01-2 1.5H9a2 2 0 01-2-1.6L5 4H2"
-													stroke="currentColor"
-													strokeWidth="1.8"
-													strokeLinecap="round"
-													strokeLinejoin="round"
-												/>
-											</svg>
-										</span>
-									</div>
-									<div className="relative mt-6 flex items-center justify-between text-xs text-slate-500">
-										<span>Top picks</span>
-										<span className="font-semibold text-slate-900">#{index + 1}</span>
-									</div>
-								</Link>
-							))}
+										<div className="relative mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs text-slate-500">
+											<span>{c.count} items to explore</span>
+											<span className="font-semibold text-slate-900">Shop now <span aria-hidden="true">→</span></span>
+										</div>
+									</Link>
+								)
+							})}
 						</div>
 					</div>
 				</section>

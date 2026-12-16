@@ -74,10 +74,11 @@ function formatDealCountdown(endsAt) {
 
 function getCategoryTone(category) {
 	const key = String(category || '').trim().toLowerCase()
-	if (key.includes('phone') || key.includes('mobile')) return 'bg-rose-50 text-rose-700 ring-rose-200'
+	if (key.includes('electronic') || key.includes('phone') || key.includes('mobile')) return 'bg-rose-50 text-rose-700 ring-rose-200'
 	if (key.includes('laptop') || key.includes('computer')) return 'bg-indigo-50 text-indigo-700 ring-indigo-200'
 	if (key.includes('audio') || key.includes('headphone')) return 'bg-amber-50 text-amber-700 ring-amber-200'
-	if (key.includes('fashion') || key.includes('apparel')) return 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+	if (key.includes('fashion') || key.includes('apparel') || key.includes('clothing')) return 'bg-emerald-50 text-emerald-700 ring-emerald-200'
+	if (key.includes('shoe')) return 'bg-violet-50 text-violet-700 ring-violet-200'
 	if (key.includes('home') || key.includes('kitchen')) return 'bg-sky-50 text-sky-700 ring-sky-200'
 	return 'bg-white/85 text-slate-700 ring-slate-200'
 }

@@ -41,11 +41,9 @@ export default function Navbar() {
 	const [signedIn, setSignedIn] = useState(() => isSignedIn())
 	const [canSeeAdmin, setCanSeeAdmin] = useState(() => (isSignedIn() ? isAdminAllowed() : false))
 	const categories = [
-		{ label: 'Electronics', href: '/products?category=electronics' },
-		{ label: 'Fashion', href: '/products?category=fashion' },
-		{ label: 'Home & Living', href: '/products?category=home' },
-		{ label: 'Beauty', href: '/products?category=beauty' },
-		{ label: 'Sports', href: '/products?category=sports' }
+		{ label: 'Electronics', href: '/products?category=Electronics' },
+		{ label: 'Clothing', href: '/products?category=Clothing' },
+		{ label: 'Shoes', href: '/products?category=Shoes' },
 	]
 
 	const submitSearch = useCallback(
